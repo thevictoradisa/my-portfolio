@@ -188,6 +188,39 @@ body{display:flex;flex-direction:column;min-height:100svh}
 .panel .btn{margin-top:1.25rem}
 .note{margin-top:1rem;font-size:12.5px;color:var(--label);line-height:1.55}
 
+/* ---------- case cards: whole card expands an inline panel ---------- */
+.case{display:block;border-radius:5px}
+.case .site{transition:border-color .2s ease}
+.case[aria-expanded="true"] .cue{background:var(--red);border-color:var(--red);color:#fff}
+.case .site{position:relative}
+.cue{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--bright);background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.22);
+  border-radius:2px;padding:.3rem .5rem;white-space:nowrap;
+  transition:color .2s ease,border-color .2s ease,background-color .2s ease}
+.chev{width:0;height:0;border-left:4px solid currentColor;
+  border-top:3px solid transparent;border-bottom:3px solid transparent;
+  transition:transform .25s ease}
+.case[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.case[aria-expanded="true"] .cue,
+.case[aria-expanded="true"] .site{border-color:rgba(227,18,18,.45);color:var(--red)}
+.case:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:5px}
+.case:focus-visible .cue{color:var(--red)}
+
+.case-panel{border:1px solid var(--line);border-left:2px solid var(--red);
+  border-radius:0 3px 3px 0;padding:1.1rem 1.2rem;margin-top:.8rem;background:#0c0c0c}
+.js .case-panel{display:none}
+.js .case-panel.is-open{display:block}
+.case-panel.is-entering{animation:caseIn .35s cubic-bezier(.2,.7,.3,1) both}
+@keyframes caseIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.case-h{font-family:var(--fm);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--label);margin-top:.9rem}
+.case-h:first-child{margin-top:0}
+.case-panel .note{margin-top:.25rem}
+.case-panel .btn{margin-top:1.1rem;width:auto}
+/* outline variant, ported from the redesign branch */
+.btn.quiet{background:transparent;color:var(--white);border:1px solid var(--line);padding:.95rem 1.85rem}
+
 /* ---------- reels: facade, then plays in place ---------- */
 .reels{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .reel{position:relative;aspect-ratio:9/16;border:1px solid var(--line);border-radius:3px;
@@ -241,6 +274,9 @@ body{display:flex;flex-direction:column;min-height:100svh}
   text-transform:uppercase;color:var(--label);margin-top:.4rem}
 
 @media(hover:hover){
+  .btn.quiet:hover{border-color:rgba(255,255,255,.3);opacity:1}
+  .case:hover .site{border-color:rgba(255,255,255,.3)}
+  .case:hover .cue{color:var(--bright)}
   .play:hover{background:rgba(10,10,10,.05)}
   .test-btn:hover{color:var(--white);border-color:rgba(255,255,255,.35)}
   .btn:hover{opacity:.85}
@@ -275,6 +311,7 @@ body{display:flex;flex-direction:column;min-height:100svh}
   .sweep{display:none}
   .target{box-shadow:0 0 0 6px rgba(227,18,18,.25)}}
 </style>
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 
@@ -412,19 +449,48 @@ body{display:flex;flex-direction:column;min-height:100svh}
 
         <p class="label" style="margin:1.75rem 0 .8rem">Sites — previews here</p>
 
-        <figure class="site">
-          <div class="chrome"><i></i><i></i><i></i><span>Recruitment landing page</span></div>
-          <img src="images/work-a.jpg" alt="Recruitment landing page: a large incentive figure, owner-operator headline and an apply card" width="760" height="356" loading="lazy">
-        </figure>
-        <h3 style="margin-top:.7rem">Owner Operator Campaign</h3>
-        <p class="note" style="margin-top:.3rem">Recruitment landing page for a national driver campaign — custom form, conversion tracking and Google Ads integration.</p>
+        <a class="case" href="#case-a" id="case-a-trigger" aria-expanded="true" aria-controls="case-a"
+           aria-label="Owner Operator Campaign: read the case study">
+          <figure class="site">
+            <div class="chrome"><i></i><i></i><i></i><span>Recruitment landing page</span></div>
+            <img src="images/work-a.jpg" alt="Recruitment landing page: a large incentive figure, owner-operator headline and an apply card" width="760" height="356" loading="lazy">
+            <span class="cue">Read the case<i class="chev" aria-hidden="true"></i></span>
+          </figure>
+          <h3 style="margin-top:.7rem">Owner Operator Campaign</h3>
+          <p class="note" style="margin-top:.3rem">Recruitment landing page for a national driver campaign — custom form, conversion tracking and Google Ads integration.</p>
+        </a>
+        <div class="case-panel" id="case-a" role="region" aria-label="Owner Operator Campaign case study">
+          <p class="case-h">The problem</p>
+          <p class="note">Owner-operators are not short of offers. They already have a truck and they are comparing you against two or three other carriers on a phone, between loads. A recruitment page has seconds to answer one question, what is in it for me, and most carrier sites bury that behind a careers tab and a form that wants a CDL number before it says what the pay is.</p>
+          <p class="case-h">What I built</p>
+          <p class="note">A standalone landing page rather than a form bolted onto the corporate site, so the campaign had somewhere to land built for one job. The incentive figure sits at the top, above anything about the company. The apply card is short enough to finish one-handed in a cab.</p>
+          <p class="note">Underneath it, a custom form rather than an off-the-shelf embed, and conversion tracking wired through to Google Ads so the campaign optimises toward completed applications instead of clicks. Without that, the ad platform spends the budget finding people who click, not people who apply.</p>
+          <p class="case-h">The result</p>
+          <p class="note">180 applications. 75 qualified. 30 drivers hired.</p>
+          <p class="note">The second and third numbers are the ones worth looking at. Two in five applications were worth a conversation, and two in five of those ended in a signed driver. That is what the tracking buys: the campaign could be pushed toward the ads producing seated drivers rather than the ads producing clicks.</p>
+          <a class="btn quiet" href="https://calendly.com/adisavictor4/30min">Book a free strategy call</a>
+        </div>
 
-        <figure class="site" style="margin-top:1.5rem">
-          <div class="chrome"><i></i><i></i><i></i><span>Multi-brand corporate site</span></div>
-          <img src="images/work-b.jpg" alt="Corporate site hero: full-bleed fleet photography with a bold two-line headline" width="760" height="306" loading="lazy">
-        </figure>
-        <h3 style="margin-top:.7rem">Logistics group — full site management</h3>
-        <p class="note" style="margin-top:.3rem">SEO landing pages, content updates, forms and performance work across a multi-brand group.</p>
+        <a class="case" href="#case-b" id="case-b-trigger" aria-expanded="true" aria-controls="case-b"
+           aria-label="Logistics group, full site management: read the case study">
+          <figure class="site" style="margin-top:1.5rem">
+            <div class="chrome"><i></i><i></i><i></i><span>Multi-brand corporate site</span></div>
+            <img src="images/work-b.jpg" alt="Corporate site hero: full-bleed fleet photography with a bold two-line headline" width="760" height="306" loading="lazy">
+            <span class="cue">Read the case<i class="chev" aria-hidden="true"></i></span>
+          </figure>
+          <h3 style="margin-top:.7rem">Logistics group — full site management</h3>
+          <p class="note" style="margin-top:.3rem">SEO landing pages, content updates, forms and performance work across a multi-brand group.</p>
+        </a>
+        <div class="case-panel" id="case-b" role="region" aria-label="Logistics group case study">
+          <p class="case-h">The problem</p>
+          <p class="note">A multi-brand group has a structural problem before anyone writes a word. Each brand needs its own pages to rank for its own services and areas, but they share a parent, a fleet and often a quoting process. Run them as one site and the brands blur. Run them as five and the work multiplies and nothing stays consistent.</p>
+          <p class="case-h">What I do</p>
+          <p class="note">SEO landing pages built per service and location, so each brand ranks for what it actually does. Content kept current rather than published and abandoned. Enquiry forms that work and are tracked. Performance work so pages load fast enough to hold the traffic the search work brings in.</p>
+          <p class="note">I run the marketing and I build the pages, so something that has to rank, convert and load quickly is one job rather than a brief handed to a developer.</p>
+          <p class="case-h">Where it stands</p>
+          <p class="note">Every brand runs off one build, each with its own service and location pages. I still manage all of it, pages, content, forms and performance, as one job rather than a marketing brief and a separate development queue.</p>
+          <a class="btn quiet" href="https://calendly.com/adisavictor4/30min">Book a free strategy call</a>
+        </div>
 
         <p class="note" style="margin-top:1.5rem">Client names and logos are obscured — these are live commercial sites I still work on. Happy to walk through any of them on a call.</p>
       </article>
@@ -496,6 +562,25 @@ body{display:flex;flex-direction:column;min-height:100svh}
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape' && page.classList.contains('is-open')) setOpen(false);
   });
+  /* ---- case cards expand an inline panel ---- */
+  [].forEach.call(document.querySelectorAll('.case'), function(trigger){
+    var panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    if(!panel) return;
+    // markup ships expanded so the page works without JS; collapse it now
+    trigger.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('is-open');
+    trigger.addEventListener('click', function(e){
+      e.preventDefault();
+      var open = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.classList.toggle('is-open', !open);
+      if(!open){
+        panel.classList.remove('is-entering'); void panel.offsetWidth;
+        panel.classList.add('is-entering');
+      }
+    });
+  });
+
   /* ---- reels play in place, never off-page ---- */
   [].forEach.call(document.querySelectorAll('.reel'), function(reel){
     var btn=reel.querySelector('.play');
